@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLM 移动端反诈 Agent 演示 | 朱子轩</title>
+    <meta
+      name="description"
+      content="基于 LLM 的移动端行为序列智能反诈 Agent 项目演示页，展示移动端涉诈风险识别、行为序列建模、CoT 标注与 Qwen2.5-3B LoRA 微调效果。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero__copy">
+          <p class="eyebrow">复旦 & 华为校企合作项目 · 主要负责人</p>
+          <h1 id="page-title">基于 LLM 的移动端行为序列智能反诈 Agent</h1>
+          <p class="lead">
+            面向移动端涉诈风险识别场景，将开源案情、用户行为日志、交互建议与小模型微调串成完整闭环，
+            让模型能够理解复杂诈骗链路并给出可解释风险判断。
+          </p>
+          <div class="hero__actions" aria-label="项目关键指标">
+            <a class="button button--primary" href="#demo-video">观看演示</a>
+            <a class="button button--ghost" href="#contribution">查看贡献</a>
+          </div>
+          <dl class="metrics" aria-label="项目成果">
+            <div>
+              <dt>34,000+</dt>
+              <dd>涉诈行为序列</dd>
+            </div>
+            <div>
+              <dt>18,000</dt>
+              <dd>高质量 SFT 样本</dd>
+            </div>
+            <div>
+              <dt>&gt;95%</dt>
+              <dd>分类 Precision / Recall</dd>
+            </div>
+            <div>
+              <dt>&lt;2%</dt>
+              <dd>正常序列误报率</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="video-panel" id="demo-video">
+          <div class="video-panel__header">
+            <span>Demo Video</span>
+            <span>Mobile Anti-Fraud Agent</span>
+          </div>
+          <video
+            class="demo-video"
+            src="./public/llm-mobile-anti-fraud-demo.mp4"
+            controls
+            playsinline
+            preload="metadata"
+            poster="./public/video-poster.svg"
+          >
+            您的浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+      </section>
+
+      <section class="section section--light" aria-labelledby="problem-title">
+        <div class="section__intro">
+          <p class="eyebrow">Project Context</p>
+          <h2 id="problem-title">从“是否风险”推进到“为什么风险”</h2>
+        </div>
+        <div class="three-column">
+          <article>
+            <h3>数据基础</h3>
+            <p>
+              利用 LLM 从开源诈骗案情中自动抽取用户行为序列，覆盖 TOP3 高频诈骗场景，
+              并沉淀 93 类关键风险行为和 53 条 Log-Action 映射规则。
+            </p>
+          </article>
+          <article>
+            <h3>行为建模</h3>
+            <p>
+              构造正常用户行为序列，并模拟长期、中期、短期不同阶段的涉诈行为，
+              融合形成 3 天时间窗口下的真实场景行为演化数据。
+            </p>
+          </article>
+          <article>
+            <h3>可解释推理</h3>
+            <p>
+              设计交互机制并生成 CoT 标注，让每条序列包含风险判断、潜在诈骗链路、
+              因果推理和下一步交互建议。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workflow" aria-labelledby="workflow-title">
+        <div class="section__intro">
+          <p class="eyebrow">System Pipeline</p>
+          <h2 id="workflow-title">反诈 Agent 的研发链路</h2>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>案情抽取与事件标准化</h3>
+              <p>从真实诈骗叙事中抽取行为序列，统一为可学习的移动端行为事件体系。</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>正常/风险序列融合</h3>
+              <p>按时间顺序融合正常行为和不同阶段风险行为，刻画诈骗链路的演化过程。</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>自动化 CoT 标注</h3>
+              <p>生成风险判断、诈骗链路、因果解释与交互建议，形成可用于 SFT 的训练数据。</p>
+            </div>
+          </li>
+          <li>
+            <span>04</span>
+            <div>
+              <h3>Qwen2.5-3B LoRA 微调</h3>
+              <p>让小模型具备移动端诈骗行为理解能力，并在 Benchmark 上验证低误报表现。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section section--dark" id="contribution" aria-labelledby="contribution-title">
+        <div class="section__intro">
+          <p class="eyebrow">My Role</p>
+          <h2 id="contribution-title">我的核心贡献</h2>
+        </div>
+        <div class="contribution-grid">
+          <div>
+            <strong>01</strong>
+            <h3>数据与规则体系设计</h3>
+            <p>负责行为序列抽取、关键风险行为梳理和 Log-Action 映射规则建设。</p>
+          </div>
+          <div>
+            <strong>02</strong>
+            <h3>交互与标注机制设计</h3>
+            <p>设计面向移动端反诈场景的模型交互格式，组织风险推理和建议生成。</p>
+          </div>
+          <div>
+            <strong>03</strong>
+            <h3>模型训练与效果验证</h3>
+            <p>基于 LoRA 微调 Qwen2.5-3B，并围绕 Precision、Recall、误报率进行评测。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
